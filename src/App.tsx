@@ -11,6 +11,15 @@ import {
   Wifi,
   BatteryCharging,
   Command,
+  Search,
+  SlidersHorizontal,
+  Copy,
+  Download,
+  Github,
+  Linkedin,
+  Instagram,
+  Sparkles,
+  X,
 } from 'lucide-react';
 import Hero from './components/Hero';
 import Skills from './components/Skills';
@@ -23,6 +32,9 @@ import Contact from './components/Contact';
 import RetroWindow from './components/RetroWindow';
 import LinuxTerminal from './components/LinuxTerminal';
 import MacWallpaper from './components/MacWallpaper';
+import DesktopWidgets from './components/DesktopWidgets';
+import SpotlightModal from './components/SpotlightModal';
+import AskAIPopover from './components/AskAIPopover';
 
 type AppId =
   | 'welcome'
@@ -143,9 +155,27 @@ function App() {
 
   const [topZ, setTopZ] = useState(21);
   const [activeId, setActiveId] = useState<AppId | null>('welcome');
+  const [spotlightOpen, setSpotlightOpen] = useState(false);
+  const [controlOpen, setControlOpen] = useState(false);
+  const [askAIOpen, setAskAIOpen] = useState(false);
+  const [showToast, setShowToast] = useState(true);
+  const [contextMenu, setContextMenu] = useState<{ x: number; y: number } | null>(null);
+  const [emailCopied, setEmailCopied] = useState(false);
   const [timeStr, setTimeStr] = useState(() =>
     new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
   );
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSpotlightOpen((prev) => !prev);
+        setControlOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -243,7 +273,20 @@ function App() {
   };
 
   return (
-    <div className="h-screen w-screen overflow-hidden relative text-[#e6edf3] select-none">
+    <div
+      onClick={() => {
+        if (contextMenu) setContextMenu(null);
+      }}
+      onContextMenu={(e) => {
+        if ((e.target as HTMLElement).closest('input, textarea, iframe, a, button')) return;
+        e.preventDefault();
+        setContextMenu({
+          x: Math.min(e.clientX, window.innerWidth - 220),
+          y: Math.min(e.clientY, window.innerHeight - 230),
+        });
+      }}
+      className="h-screen w-screen overflow-hidden relative text-[#e6edf3] select-none"
+    >
       {/* Calm Global Apple macOS Wallpaper */}
       <MacWallpaper />
 
@@ -266,16 +309,120 @@ function App() {
           <span className="text-white/70 hidden md:inline cursor-default">Window</span>
         </div>
 
-        <div className="flex items-center gap-3 text-[11px]">
-          <span className="hidden sm:inline-flex items-center gap-1.5 text-[#30d158] font-medium">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#30d158] animate-pulse" />
+        <div className="flex items-center gap-2.5 text-[11px]">
+          <span className="hidden sm:inline-flex items-center gap-1.5 text-emerald-400 font-medium">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
             Available
           </span>
-          <Wifi className="w-3.5 h-3.5 text-white/80 hidden sm:block" />
-          <BatteryCharging className="w-3.5 h-3.5 text-[#30d158] hidden sm:block" />
+          <button
+            onClick={() => {
+              setAskAIOpen((prev) => !prev);
+              setSpotlightOpen(false);
+              setControlOpen(false);
+            }}
+            className="px-2 py-0.5 rounded-full bg-white/10 hover:bg-white/15 text-sky-300 flex items-center gap-1 transition-colors"
+            title="Portfolio Assistant"
+          >
+            <Sparkles className="w-3 h-3" />
+            <span className="hidden sm:inline">Ask AI</span>
+          </button>
+          <button
+            onClick={() => {
+              setSpotlightOpen(true);
+              setControlOpen(false);
+              setAskAIOpen(false);
+            }}
+            className="p-1 rounded hover:bg-white/10 text-white/85 flex items-center gap-1 transition-colors"
+            title="Spotlight Search (Ctrl+K)"
+          >
+            <Search className="w-3.5 h-3.5" />
+          </button>
+          <button
+            onClick={() => {
+              setControlOpen((prev) => !prev);
+              setSpotlightOpen(false);
+              setAskAIOpen(false);
+            }}
+            className="p-1 rounded hover:bg-white/10 text-white/85 flex items-center gap-1.5 transition-colors"
+            title="Control Center"
+          >
+            <Wifi className="w-3.5 h-3.5 hidden sm:block" />
+            <BatteryCharging className="w-3.5 h-3.5 text-emerald-400 hidden sm:block" />
+            <SlidersHorizontal className="w-3.5 h-3.5" />
+          </button>
           <span className="font-medium">{timeStr}</span>
         </div>
       </header>
+
+      {/* Apple Control Center Popover */}
+      {controlOpen && (
+        <div
+          onClick={() => setControlOpen(false)}
+          className="fixed inset-0 z-[9999]"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="fixed top-9 right-3 w-72 rounded-2xl bg-[#1c2028]/95 backdrop-blur-2xl border border-white/15 p-4 shadow-2xl space-y-3 text-xs"
+          >
+            <div className="flex items-center justify-between border-b border-white/10 pb-2">
+              <span className="font-semibold text-[#e6edf3]">Control Center</span>
+              <span className="text-[11px] text-emerald-400">Online</span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                onClick={() => {
+                  navigator.clipboard?.writeText('raghavtiwari972003@email.com');
+                  setEmailCopied(true);
+                  setTimeout(() => setEmailCopied(false), 2000);
+                }}
+                className="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex flex-col items-start gap-1 transition-colors"
+              >
+                <Copy className="w-4 h-4 text-sky-400" />
+                <span className="font-medium">{emailCopied ? 'Copied!' : 'Copy Email'}</span>
+              </button>
+              <a
+                href="/Raghav_Tiwari_CV.pdf"
+                download
+                className="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex flex-col items-start gap-1 transition-colors"
+              >
+                <Download className="w-4 h-4 text-emerald-400" />
+                <span className="font-medium">Resume PDF</span>
+              </a>
+            </div>
+
+            <div className="flex items-center gap-2 pt-1">
+              <a
+                href="https://github.com/raghavtiwari974"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center gap-1.5"
+              >
+                <Github className="w-3.5 h-3.5" />
+                GitHub
+              </a>
+              <a
+                href="https://www.linkedin.com/in/theraghavtiwari973/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center gap-1.5"
+              >
+                <Linkedin className="w-3.5 h-3.5" />
+                LinkedIn
+              </a>
+              <a
+                href="https://www.instagram.com/theraghavtiwari973"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center gap-1.5"
+              >
+                <Instagram className="w-3.5 h-3.5" />
+                Insta
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* macOS Desktop Icons */}
       <div className="relative z-10 p-4 sm:p-6 pt-12 pb-24 h-[calc(100vh-70px)] flex flex-col flex-wrap content-start gap-4 w-fit">
@@ -304,6 +451,9 @@ function App() {
           );
         })}
       </div>
+
+      {/* macOS Desktop Widgets (Right Side) */}
+      <DesktopWidgets onOpenApp={(target) => focusWindow(target)} />
 
       {/* Desktop Watermark */}
       <div className="fixed bottom-24 right-6 z-0 text-right pointer-events-none hidden md:block opacity-50">
@@ -337,6 +487,106 @@ function App() {
         );
       })}
 
+      {/* Ask AI Recruiter Assistant Popover */}
+      <AskAIPopover
+        isOpen={askAIOpen}
+        onClose={() => setAskAIOpen(false)}
+        onOpenApp={(target) => focusWindow(target)}
+      />
+
+      {/* Subtle macOS Notification Banner */}
+      {showToast && (
+        <div className="fixed top-10 left-1/2 -translate-x-1/2 lg:left-auto lg:translate-x-0 lg:right-6 z-[9990] w-[calc(100vw-24px)] max-w-sm rounded-2xl bg-[#1c2028]/90 backdrop-blur-2xl border border-white/15 p-3 shadow-2xl flex items-center justify-between gap-3 text-xs">
+          <div className="min-w-0">
+            <p className="font-semibold text-[#e6edf3]">5 Live Client Websites Ready</p>
+            <p className="text-[11px] text-[#9ca3af] truncate">
+              Preview every homepage in Safari or press Ctrl+K
+            </p>
+          </div>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              onClick={() => {
+                focusWindow('freelance');
+                setShowToast(false);
+              }}
+              className="px-2.5 py-1 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-semibold text-[11px]"
+            >
+              Open Safari
+            </button>
+            <button
+              onClick={() => setShowToast(false)}
+              className="p-1 text-[#9ca3af] hover:text-white"
+              aria-label="Dismiss notification"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Right-Click macOS Desktop Context Menu */}
+      {contextMenu && (
+        <div
+          style={{ top: contextMenu.y, left: contextMenu.x }}
+          onClick={(e) => e.stopPropagation()}
+          className="fixed z-[10001] w-52 rounded-xl bg-[#1c2028]/95 backdrop-blur-2xl border border-white/15 p-1.5 shadow-2xl text-xs text-[#e6edf3]"
+        >
+          <button
+            onClick={() => {
+              focusWindow('freelance');
+              setContextMenu(null);
+            }}
+            className="w-full px-3 py-1.5 rounded-lg text-left hover:bg-[#2563eb] hover:text-white transition-colors"
+          >
+            Open Safari (Client Sites)
+          </button>
+          <button
+            onClick={() => {
+              focusWindow('projects');
+              setContextMenu(null);
+            }}
+            className="w-full px-3 py-1.5 rounded-lg text-left hover:bg-[#2563eb] hover:text-white transition-colors"
+          >
+            Open Finder (Projects)
+          </button>
+          <button
+            onClick={() => {
+              focusWindow('terminal');
+              setContextMenu(null);
+            }}
+            className="w-full px-3 py-1.5 rounded-lg text-left hover:bg-[#2563eb] hover:text-white transition-colors"
+          >
+            Open Terminal (zsh)
+          </button>
+          <div className="my-1 border-t border-white/10" />
+          <button
+            onClick={() => {
+              setSpotlightOpen(true);
+              setContextMenu(null);
+            }}
+            className="w-full px-3 py-1.5 rounded-lg text-left hover:bg-[#2563eb] hover:text-white transition-colors"
+          >
+            Spotlight Search (Ctrl+K)
+          </button>
+          <button
+            onClick={() => {
+              navigator.clipboard?.writeText('raghavtiwari972003@email.com');
+              setContextMenu(null);
+            }}
+            className="w-full px-3 py-1.5 rounded-lg text-left hover:bg-[#2563eb] hover:text-white transition-colors"
+          >
+            Copy Email Address
+          </button>
+        </div>
+      )}
+
+      {/* Spotlight Search Modal (Ctrl+K) */}
+      <SpotlightModal
+        isOpen={spotlightOpen}
+        onClose={() => setSpotlightOpen(false)}
+        onOpenApp={(target) => focusWindow(target)}
+      />
+
       {/* Apple macOS Floating Glass Dock */}
       <nav
         aria-label="macOS Dock"
@@ -349,13 +599,16 @@ function App() {
             const isRunning = win.isOpen;
             const isFocused = activeId === app.id && !win.isMinimized;
             return (
-              <button
-                key={app.id}
-                onClick={() => toggleFromDock(app.id)}
-                title={app.desktopLabel}
-                className="group relative flex flex-col items-center shrink-0"
-              >
-                <div
+                <button
+                  key={app.id}
+                  onClick={() => toggleFromDock(app.id)}
+                  title={app.desktopLabel}
+                  className="group relative flex flex-col items-center shrink-0"
+                >
+                  <span className="pointer-events-none absolute -top-8 px-2.5 py-0.5 rounded-lg bg-[#1c2028]/95 border border-white/15 text-[11px] font-medium text-[#e6edf3] opacity-0 group-hover:opacity-100 group-hover:-translate-y-1 transition-all duration-150 whitespace-nowrap shadow-lg">
+                    {app.desktopLabel}
+                  </span>
+                  <div
                   className={`w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-200 border ${
                     isFocused
                       ? 'bg-[#2563eb]/35 border-sky-400/50 scale-110 -translate-y-1 shadow-[0_6px_16px_rgba(37,99,235,0.28)]'

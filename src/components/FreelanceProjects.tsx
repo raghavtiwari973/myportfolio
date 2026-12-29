@@ -19,6 +19,7 @@ export interface FreelanceProject {
   client: string;
   category: string;
   description: string;
+  highlights: string[];
   url: string;
   technologies: string[];
   previewImage?: string;
@@ -32,6 +33,7 @@ const freelanceProjects: FreelanceProject[] = [
     category: 'Organization Website',
     description:
       'Official digital presence for IMA — a leading business management association in Indore fostering excellence and innovation since 1963.',
+    highlights: ['Membership & event showcase UI', 'Fast Vercel edge deployment'],
     url: 'https://imaindore.vercel.app/',
     technologies: ['React', 'Tailwind CSS', 'Responsive UI'],
   },
@@ -42,6 +44,7 @@ const freelanceProjects: FreelanceProject[] = [
     category: 'Corporate Website',
     description:
       'Corporate web platform for an industrial instrumentation company specializing in level measurement, speed monitoring, and process measurement solutions.',
+    highlights: ['Industrial product catalog layout', 'B2B inquiry & technical specs'],
     url: 'https://sapconinstruments.vercel.app/',
     technologies: ['React', 'TypeScript', 'Modern UI'],
   },
@@ -52,6 +55,7 @@ const freelanceProjects: FreelanceProject[] = [
     category: 'Corporate Gifting',
     description:
       'Thoughtfully curated corporate gifting showcase designed to help businesses appreciate employees, delight clients, and create lasting impressions.',
+    highlights: ['Curated gifting collection grid', 'Mobile-first responsive design'],
     url: 'https://key2brand.netlify.app/',
     technologies: ['Web Design', 'Interactive Catalog', 'Responsive UI'],
   },
@@ -62,6 +66,7 @@ const freelanceProjects: FreelanceProject[] = [
     category: 'Events & Gifting Studio',
     description:
       'Brand website for a sustainable event planning and gifting studio creating intentional, zero-waste celebrations and locally sourced gifts.',
+    highlights: ['Eco-brand storytelling layout', 'Wedding & corporate gala showcase'],
     url: 'https://titlii.netlify.app/',
     technologies: ['React', 'Brand Storytelling', 'Tailwind CSS'],
   },
@@ -72,6 +77,7 @@ const freelanceProjects: FreelanceProject[] = [
     category: 'Personal Portfolio',
     description:
       'Personal brand and consultation website for a nutrition expert, highlighting wellness programs, expertise, and client inquiries.',
+    highlights: ['Consultation & program sections', 'Clean personal branding UI'],
     url: 'https://priyankadubey.vercel.app/',
     technologies: ['React', 'Portfolio Design', 'Responsive UI'],
   },
@@ -289,6 +295,14 @@ const FreelanceProjects: React.FC = () => {
                 <p className="text-xs sm:text-sm text-gray-300 leading-relaxed flex-1">
                   {project.description}
                 </p>
+                <div className="space-y-1 text-[11px] text-sky-300/90">
+                  {project.highlights.map((h, i) => (
+                    <div key={i} className="flex items-center gap-1.5">
+                      <span className="text-emerald-400">✓</span>
+                      <span>{h}</span>
+                    </div>
+                  ))}
+                </div>
                 <div className="flex flex-wrap gap-1.5 pt-1">
                   {project.technologies.map((tech, i) => (
                     <span

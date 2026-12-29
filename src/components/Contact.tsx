@@ -22,7 +22,13 @@ const Contact = () => {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+    const mailtoUrl = `mailto:raghavtiwari972003@email.com?subject=${encodeURIComponent(
+      formData.subject || 'Portfolio Inquiry'
+    )}&body=${encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
+    )}`;
+    window.location.href = mailtoUrl;
+    await new Promise((resolve) => setTimeout(resolve, 400));
     setIsSubmitting(false);
     setSent(true);
     setFormData({
