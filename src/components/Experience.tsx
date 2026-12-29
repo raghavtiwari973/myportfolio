@@ -1,27 +1,7 @@
-import React, { useState, useEffect } from 'react';
-import { Briefcase, Calendar, Award } from 'lucide-react';
+import React from 'react';
+import { Briefcase, Calendar, Award, Bold, Italic, Underline, AlignLeft, FileText } from 'lucide-react';
 
 const Experience = () => {
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
-      },
-      { threshold: 0.3 }
-    );
-
-    const element = document.getElementById('experience-section');
-    if (element) {
-      observer.observe(element);
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
   const experiences = [
     {
       id: 1,
@@ -33,9 +13,8 @@ const Experience = () => {
         'Developed websites, portfolios, and digital solutions for professionals and corporate clients.',
         'Leveraged AI-assisted development (Vibe Coding) tools to accelerate project delivery.',
         'Designed branding materials, presentations and marketing assets.',
-        'Managed client requirements, project delivery and support while ensuring customer satisfaction.'
+        'Managed client requirements, project delivery and support while ensuring customer satisfaction.',
       ],
-      delay: 0
     },
     {
       id: 2,
@@ -47,81 +26,72 @@ const Experience = () => {
         'Created a marketing portfolio to help increase membership.',
         'Proposed lead generation strategies to increase membership growth.',
         'Developed campaigns and improved branding.',
-        'Improved audience engagement through targeted campaigns and outreach strategies.'
+        'Improved audience engagement through targeted campaigns and outreach strategies.',
       ],
-      delay: 300
-    }
+    },
   ];
 
   return (
-    <section id="experience-section" className="py-20 px-4 relative overflow-hidden">
-      <div className="max-w-4xl mx-auto relative z-10">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent mb-6">
-            💼 Experience
-          </h2>
-          <p className="text-xl text-gray-400 max-w-3xl mx-auto">
-            Professional journey and leadership roles
-          </p>
+    <section id="experience-section" className="p-4 sm:p-6 bg-gray-900 text-white">
+      <div className="max-w-5xl mx-auto space-y-4">
+        {/* WordPad Formatting Toolbar */}
+        <div className="bg-gray-800 border border-gray-700 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-2">
+            <FileText className="w-4 h-4 text-cyan-400" />
+            <span className="font-mono text-gray-300">Segoe UI</span>
+            <span className="bg-gray-900 border border-gray-700 px-2 py-0.5 text-gray-300">11pt</span>
+            <div className="h-4 w-[1px] bg-gray-700 mx-1" />
+            <span className="p-1 bg-gray-900 border border-gray-700 text-gray-300"><Bold className="w-3 h-3" /></span>
+            <span className="p-1 bg-gray-900 border border-gray-700 text-gray-300"><Italic className="w-3 h-3" /></span>
+            <span className="p-1 bg-gray-900 border border-gray-700 text-gray-300"><Underline className="w-3 h-3" /></span>
+            <span className="p-1 bg-gray-900 border border-gray-700 text-gray-300"><AlignLeft className="w-3 h-3" /></span>
+          </div>
+          <span className="text-[11px] font-mono text-emerald-400">Notes › Career &amp; Education</span>
         </div>
 
-        <div className="space-y-8">
-          {experiences.map((exp) => (
-            <div
-              key={exp.id}
-              className={`group relative bg-gray-800/80 backdrop-blur-md rounded-2xl p-10 md:p-12 hover:bg-gray-800/90 transition-all duration-500 transform hover:scale-105 border-2 border-yellow-300 shadow-[0_0_16px_4px_rgba(255,215,0,0.3)] before:content-[''] before:absolute before:inset-0 before:rounded-2xl before:pointer-events-none before:shadow-[0_0_32px_12px_rgba(255,215,0,0.18)] before:animate-pulse after:content-[''] after:absolute after:inset-0 after:rounded-2xl after:pointer-events-none after:shadow-[inset_0_2px_24px_0_rgba(255,255,255,0.08)] ${
-                isVisible ? 'animate-slide-in-up' : 'opacity-0'
-              }`}
-              style={{ animationDelay: `${exp.delay}ms` }}
-            >
-              <div className="absolute inset-0 bg-gradient-to-r from-cyan-400 to-purple-500 opacity-0 group-hover:opacity-10 transition-opacity duration-300 rounded-2xl"></div>
-              
-              <div className="relative z-10 flex flex-col md:flex-row items-start gap-6">
-                <div className="flex-shrink-0">
-                  <div className="p-4 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-full group-hover:scale-110 transition-transform duration-300">
-                    {exp.type === 'LEADERSHIP EXPERIENCE' ? (
-                      <Award className="w-8 h-8 text-white" />
-                    ) : (
-                      <Briefcase className="w-8 h-8 text-white" />
-                    )}
+        {/* Document Page */}
+        <div className="bg-gray-800/80 border-2 border-gray-700 p-5 sm:p-7 space-y-6">
+          <div className="border-b border-gray-700 pb-3 flex items-center gap-2">
+            <Briefcase className="w-5 h-5 text-cyan-400" />
+            <h2 className="text-xl sm:text-2xl font-bold text-white">Professional Experience</h2>
+          </div>
+
+          <div className="space-y-5">
+            {experiences.map((exp) => (
+              <div
+                key={exp.id}
+                className="bg-gray-900/90 border-l-4 border-l-cyan-400 border border-gray-700 p-5 space-y-3"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+                  <div>
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 bg-cyan-500/10 border border-cyan-500/30 text-[11px] font-bold text-cyan-300 mb-1.5">
+                      {exp.type === 'LEADERSHIP EXPERIENCE' ? (
+                        <Award className="w-3 h-3" />
+                      ) : (
+                        <Briefcase className="w-3 h-3" />
+                      )}
+                      {exp.type}
+                    </span>
+                    <h3 className="text-lg sm:text-xl font-bold text-white">{exp.role}</h3>
+                    <p className="text-sm text-purple-300 font-medium">{exp.company}</p>
+                  </div>
+                  <div className="inline-flex items-center gap-1.5 text-xs text-cyan-300 font-mono bg-gray-800 px-2.5 py-1 border border-gray-700 self-start">
+                    <Calendar className="w-3.5 h-3.5" />
+                    {exp.duration}
                   </div>
                 </div>
 
-                <div className="flex-grow">
-                  <div className="flex flex-col md:flex-row md:items-start md:justify-between mb-4">
-                    <div>
-                      <div className="inline-block px-3 py-1 bg-gray-700/50 rounded-full text-xs font-semibold tracking-wider text-cyan-400 mb-3 border border-gray-600">
-                        {exp.type}
-                      </div>
-                      <h3 className="text-2xl font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors duration-300">
-                        {exp.role}
-                      </h3>
-                      <p className="text-xl text-gray-300 mb-2">{exp.company}</p>
-                    </div>
-                    <div className="mt-4 md:mt-0 md:text-right">
-                      <div className="flex items-center gap-2 text-cyan-400 mb-2 md:justify-end">
-                        <Calendar className="w-4 h-4 flex-shrink-0" />
-                        <span className="font-medium whitespace-nowrap">{exp.duration}</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="border-t border-gray-700 pt-6 mt-4">
-                    <ul className="space-y-3">
-                      {exp.responsibilities.map((resp, idx) => (
-                        <li key={idx} className="flex items-start text-gray-300">
-                          <span className="text-cyan-400 mr-3 mt-1.5 leading-none">•</span>
-                          <span>{resp}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
+                <ul className="space-y-1.5 text-sm text-gray-300 border-t border-gray-800 pt-3">
+                  {exp.responsibilities.map((resp, idx) => (
+                    <li key={idx} className="flex items-start gap-2">
+                      <span className="text-cyan-400 font-bold">›</span>
+                      <span>{resp}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-
-              <div className="absolute -inset-1 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-2xl opacity-0 group-hover:opacity-20 transition-opacity duration-300 blur-xl"></div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>

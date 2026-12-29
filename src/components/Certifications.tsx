@@ -1,42 +1,7 @@
-import React, { useState, useEffect } from 'react';
-import { Award, Eye, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import React, { useState } from 'react';
+import { Award, ExternalLink, ChevronLeft, ChevronRight, FileCheck, FolderOpen } from 'lucide-react';
 
 const Certifications = () => {
-  const [isVisible, setIsVisible] = useState(false);
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const [showModal, setShowModal] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
-      },
-      { threshold: 0.3 }
-    );
-
-    const element = document.getElementById('certifications-section');
-    if (element) {
-      observer.observe(element);
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
-  // Prevent body scroll when modal is open
-  useEffect(() => {
-    if (showModal) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-
-    return () => {
-      document.body.style.overflow = 'unset';
-    };
-  }, [showModal]);
-
   const certifications = [
     {
       id: 1,
@@ -47,7 +12,7 @@ const Certifications = () => {
       description: 'Completed a certified training program from LinuxWorld Informatics Pvt. Ltd., an authorized Red Hat Training & Examination Partner. The program focused on hands-on practical sessions and real-time project implementation under expert guidance.',
       color: 'from-yellow-400 to-orange-500',
       certificateUrl: '/certificates/Raghav Tiwari.pdf',
-      credentialId: '#13 - 2024 - 3729 '
+      credentialId: '#13 - 2024 - 3729',
     },
     {
       id: 2,
@@ -58,7 +23,7 @@ const Certifications = () => {
       description: 'Completed a certified training program from LinuxWorld Informatics Pvt. Ltd., an authorized Red Hat Training & Examination Partner. The program focused on hands-on practical sessions and real-time project implementation under expert guidance.',
       color: 'from-pink-400 to-red-500',
       certificateUrl: '/certificates/Raghav Tiwari (1).pdf',
-      credentialId: '#13 - 2024 - 3761'
+      credentialId: '#13 - 2024 - 3761',
     },
     {
       id: 3,
@@ -69,7 +34,7 @@ const Certifications = () => {
       description: 'Completed a certified training program from LinuxWorld Informatics Pvt. Ltd., an authorized Red Hat Training & Examination Partner. The program focused on hands-on practical sessions and real-time project implementation under expert guidance.',
       color: 'from-green-400 to-blue-500',
       certificateUrl: '/certificates/Raghav Tiwari (2).pdf',
-      credentialId: '#13 - 2024 - 3713 '
+      credentialId: '#13 - 2024 - 3713',
     },
     {
       id: 4,
@@ -80,7 +45,7 @@ const Certifications = () => {
       description: 'Completed a certified training program from LinuxWorld Informatics Pvt. Ltd., an authorized Red Hat Training & Examination Partner. The program focused on hands-on practical sessions and real-time project implementation under expert guidance.',
       color: 'from-purple-400 to-indigo-500',
       certificateUrl: '/certificates/Raghav Tiwari (3).pdf',
-      credentialId: '#13 - 2024 - 3697'
+      credentialId: '#13 - 2024 - 3697',
     },
     {
       id: 5,
@@ -91,18 +56,18 @@ const Certifications = () => {
       description: 'Completed a certified training program from LinuxWorld Informatics Pvt. Ltd., an authorized Red Hat Training & Examination Partner. The program focused on hands-on practical sessions and real-time project implementation under expert guidance.',
       color: 'from-cyan-400 to-blue-500',
       certificateUrl: '/certificates/Raghav Tiwari (4).pdf',
-      credentialId: '#13 - 2024 - 3745 '
+      credentialId: '#13 - 2024 - 3745',
     },
     {
       id: 6,
-      title: 'Microsoft azure Cloud Training',
+      title: 'Microsoft Azure Cloud Training',
       issuer: 'LinuxWorld',
       date: '05 Apr 2024 to 28 Sep 2024',
-      category: 'Devops',
+      category: 'Cloud',
       description: 'Completed a certified training program from LinuxWorld Informatics Pvt. Ltd., an authorized Red Hat Training & Examination Partner. The program focused on hands-on practical sessions and real-time project implementation under expert guidance.',
       color: 'from-blue-400 to-cyan-500',
       certificateUrl: '/certificates/Raghav Tiwari (5).pdf',
-      credentialId: '#13 - 2024 - 3665 '
+      credentialId: '#13 - 2024 - 3665',
     },
     {
       id: 7,
@@ -113,18 +78,18 @@ const Certifications = () => {
       description: 'Completed a certified training program from LinuxWorld Informatics Pvt. Ltd., an authorized Red Hat Training & Examination Partner. The program focused on hands-on practical sessions and real-time project implementation under expert guidance.',
       color: 'from-fuchsia-400 to-pink-500',
       certificateUrl: '/certificates/Raghav Tiwari (6).pdf',
-      credentialId: '#13 - 2024 - 3649 '
+      credentialId: '#13 - 2024 - 3649',
     },
     {
       id: 8,
       title: 'Data Structures & Algorithms (DSA) Training',
       issuer: 'LinuxWorld',
-      date: '31 jan 2024 to 04 May 2024',
+      date: '31 Jan 2024 to 04 May 2024',
       category: 'DSA',
       description: 'Completed a certified training program from LinuxWorld Informatics Pvt. Ltd., an authorized Red Hat Training & Examination Partner. The program focused on hands-on practical sessions and real-time project implementation under expert guidance.',
       color: 'from-emerald-400 to-lime-500',
       certificateUrl: '/certificates/Raghav Tiwari (7).pdf',
-      credentialId: '#13 - 2024 - 3617'
+      credentialId: '#13 - 2024 - 3617',
     },
     {
       id: 9,
@@ -135,7 +100,7 @@ const Certifications = () => {
       description: 'Completed a certified training program from LinuxWorld Informatics Pvt. Ltd., an authorized Red Hat Training & Examination Partner. The program focused on hands-on practical sessions and real-time project implementation under expert guidance.',
       color: 'from-orange-400 to-yellow-500',
       certificateUrl: '/certificates/Raghav Tiwari (8).pdf',
-      credentialId: '#13 - 2024 - 3553'
+      credentialId: '#13 - 2024 - 3553',
     },
     {
       id: 10,
@@ -146,7 +111,7 @@ const Certifications = () => {
       description: 'Completed a certified training program from LinuxWorld Informatics Pvt. Ltd., an authorized Red Hat Training & Examination Partner. The program focused on hands-on practical sessions and real-time project implementation under expert guidance.',
       color: 'from-teal-400 to-cyan-500',
       certificateUrl: '/certificates/Raghav Tiwari (9).pdf',
-      credentialId: '#13 - 2024 - 3569 '
+      credentialId: '#13 - 2024 - 3569',
     },
     {
       id: 11,
@@ -157,7 +122,7 @@ const Certifications = () => {
       description: 'Completed a certified training program from LinuxWorld Informatics Pvt. Ltd., an authorized Red Hat Training & Examination Partner. The program focused on hands-on practical sessions and real-time project implementation under expert guidance.',
       color: 'from-indigo-400 to-blue-500',
       certificateUrl: '/certificates/Raghav Tiwari (10).pdf',
-      credentialId: '#13 - 2024 - 3521 '
+      credentialId: '#13 - 2024 - 3521',
     },
     {
       id: 12,
@@ -168,7 +133,7 @@ const Certifications = () => {
       description: 'Completed a certified training program from LinuxWorld Informatics Pvt. Ltd., an authorized Red Hat Training & Examination Partner. The program focused on hands-on practical sessions and real-time project implementation under expert guidance.',
       color: 'from-red-400 to-yellow-500',
       certificateUrl: '/certificates/Raghav Tiwari (11).pdf',
-      credentialId: '#13 - 2024 - 3489 '
+      credentialId: '#13 - 2024 - 3489',
     },
     {
       id: 13,
@@ -179,7 +144,7 @@ const Certifications = () => {
       description: 'Completed a certified training program from LinuxWorld Informatics Pvt. Ltd., an authorized Red Hat Training & Examination Partner. The program focused on hands-on practical sessions and real-time project implementation under expert guidance.',
       color: 'from-blue-400 to-violet-500',
       certificateUrl: '/certificates/Raghav Tiwari (12).pdf',
-      credentialId: '#13 - 2024 - 3505 '
+      credentialId: '#13 - 2024 - 3505',
     },
     {
       id: 14,
@@ -190,7 +155,7 @@ const Certifications = () => {
       description: 'Completed a certified training program from LinuxWorld Informatics Pvt. Ltd., an authorized Red Hat Training & Examination Partner. The program focused on hands-on practical sessions and real-time project implementation under expert guidance.',
       color: 'from-lime-400 to-green-500',
       certificateUrl: '/certificates/Raghav Tiwari (14).pdf',
-      credentialId: '#13 - 2024 - 3473'
+      credentialId: '#13 - 2024 - 3473',
     },
     {
       id: 15,
@@ -201,7 +166,7 @@ const Certifications = () => {
       description: 'Completed a certified training program from LinuxWorld Informatics Pvt. Ltd., an authorized Red Hat Training & Examination Partner. The program focused on hands-on practical sessions and real-time project implementation under expert guidance.',
       color: 'from-amber-400 to-orange-500',
       certificateUrl: '/certificates/Raghav Tiwari (15).pdf',
-      credentialId: '#13 - 2025 - 3457 '
+      credentialId: '#13 - 2025 - 3457',
     },
     {
       id: 16,
@@ -212,7 +177,7 @@ const Certifications = () => {
       description: 'Completed a certified training program from LinuxWorld Informatics Pvt. Ltd., an authorized Red Hat Training & Examination Partner. The program focused on hands-on practical sessions and real-time project implementation under expert guidance.',
       color: 'from-rose-400 to-pink-500',
       certificateUrl: '/certificates/Raghav Tiwari (16).pdf',
-      credentialId: '#13 - 2024 - 3441 '
+      credentialId: '#13 - 2024 - 3441',
     },
     {
       id: 17,
@@ -223,7 +188,7 @@ const Certifications = () => {
       description: 'Completed a certified training program from LinuxWorld Informatics Pvt. Ltd., an authorized Red Hat Training & Examination Partner. The program focused on hands-on practical sessions and real-time project implementation under expert guidance.',
       color: 'from-sky-400 to-blue-500',
       certificateUrl: '/certificates/Raghav Tiwari (17).pdf',
-      credentialId: '#13 - 2024 - 3425 '
+      credentialId: '#13 - 2024 - 3425',
     },
     {
       id: 18,
@@ -234,139 +199,165 @@ const Certifications = () => {
       description: 'Completed a certified training program from LinuxWorld Informatics Pvt. Ltd., an authorized Red Hat Training & Examination Partner. The program focused on hands-on practical sessions and real-time project implementation under expert guidance.',
       color: 'from-violet-400 to-fuchsia-500',
       certificateUrl: '/certificates/img.jpg',
-      credentialId: 'LW-JPR-2025-3048'
-    }
+      credentialId: 'LW-JPR-2025-3048',
+    },
   ];
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % certifications.length);
-    }, 4000);
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [filterCat, setFilterCat] = useState<string>('All');
 
-    return () => clearInterval(interval);
-  }, [certifications.length]);
+  const categories = ['All', 'Devops', 'Cloud', 'AI/ML', 'Python'];
 
-  const nextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % certifications.length);
+  const filteredCerts =
+    filterCat === 'All'
+      ? certifications
+      : certifications.filter((c) => {
+          if (filterCat === 'Cloud') return ['Cloud', 'AWS', 'OpenShift', 'Terraform'].includes(c.category);
+          if (filterCat === 'Devops') return ['Devops', 'Docker', 'CI/CD', 'Jenkins', 'Scripting'].includes(c.category);
+          if (filterCat === 'Python') return ['Python', 'Language', 'DSA'].includes(c.category);
+          return c.category === filterCat;
+        });
+
+  const activeCert = filteredCerts[selectedIndex] || filteredCerts[0];
+
+  const handleSelectFilter = (cat: string) => {
+    setFilterCat(cat);
+    setSelectedIndex(0);
   };
 
-  const prevSlide = () => {
-    setCurrentSlide((prev) => (prev - 1 + certifications.length) % certifications.length);
+  const prevCert = () => {
+    setSelectedIndex((prev) => (prev - 1 + filteredCerts.length) % filteredCerts.length);
   };
 
-  const currentCert = certifications[currentSlide];
+  const nextCert = () => {
+    setSelectedIndex((prev) => (prev + 1) % filteredCerts.length);
+  };
 
   return (
-    <section id="certifications-section" className="py-20 px-4 relative overflow-hidden">
-      {/* Python code typing background */}
-
-      <div className="absolute inset-0">
-        <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900"></div>
-        <div className="absolute top-1/4 right-1/4 w-72 h-72 bg-yellow-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-pulse"></div>
-        <div className="absolute bottom-1/4 left-1/4 w-72 h-72 bg-green-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-pulse animation-delay-2000"></div>
-      </div>
-
-      <div className="max-w-4xl mx-auto relative z-10">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent mb-6">
-            🏅 Certifications
-          </h2>
-          <p className="text-xl text-gray-400 max-w-3xl mx-auto">
-            Validated expertise through industry-recognized certifications
-          </p>
-        </div>
-
-        {/* Slideshow */}
-        <div className={`relative bg-gray-700 rounded-2xl overflow-hidden ${isVisible ? 'animate-fade-in' : 'opacity-0'} group transition-all duration-300`} style={{ boxShadow: '0 4px 32px 0 rgba(255,255,255,0.18), 0 1.5px 8px 0 rgba(255,255,255,0.12)' }}>
-          <div className="relative min-h-[320px] md:min-h-[380px]">
-            <div className={`absolute inset-0 bg-gradient-to-r ${currentCert.color} opacity-20 transition-all duration-500`}></div>
-            
-            <div
-              className="relative z-10 h-full flex items-start justify-center p-6 cursor-pointer group transition-all duration-300"
-              onClick={() => window.open(currentCert.certificateUrl, '_blank', 'noopener,noreferrer')}
-              tabIndex={0}
-              onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') window.open(currentCert.certificateUrl, '_blank', 'noopener,noreferrer'); }}
-              role="button"
-              aria-label={`Open certificate: ${currentCert.title}`}
-              style={{ borderRadius: '1rem', transition: 'border-color 0.3s' }}
+    <section id="certifications-section" className="bg-gray-900 text-white min-h-full flex flex-col">
+      {/* Explorer Address & Filter Bar */}
+      <div className="bg-gray-800 border-b border-gray-700 p-2.5 space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-2 min-w-0">
+            <FolderOpen className="w-4 h-4 text-yellow-300 shrink-0" />
+            <span className="text-gray-400 shrink-0">Address:</span>
+            <span className="bg-gray-900 px-2.5 py-1 rounded-lg border border-gray-700 text-cyan-300 font-mono truncate">
+              ~/Documents/Certificates/{filterCat} ({filteredCerts.length} files)
+            </span>
+          </div>
+          <div className="flex items-center gap-1">
+            <button
+              onClick={prevCert}
+              className="p-1.5 bg-gray-900 hover:bg-gray-700 border border-gray-600 text-gray-300"
+              title="Previous Certificate"
             >
-              <div className="text-center group-hover:scale-105 group-hover:shadow-2xl transition-all duration-300 pt-4">
-                <div className={`inline-block w-20 h-20 rounded-full bg-gradient-to-r ${currentCert.color} mb-4 animate-pulse relative group/inner flex items-center justify-center mx-auto`}>
-                  <Award className="w-10 h-10 text-white z-10" />
-                  <span className="pointer-events-none absolute inset-0 rounded-full border-2 border-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 animate-border-flicker"></span>
-                </div>
-                
-                <h3 className="text-2xl font-bold text-white mb-3">{currentCert.title}</h3>
-                <p className="text-lg text-white mb-2">{currentCert.issuer}</p>
-                <p className="text-base text-white mb-3">{currentCert.date}</p>
-                
-                <div className={`inline-block bg-gradient-to-r ${currentCert.color} px-4 py-2 rounded-full mb-3 shadow-lg border border-white border-opacity-30`}>
-                  <span className="text-white font-bold text-sm">{currentCert.category}</span>
-                </div>
-                
-                <p className="text-white max-w-2xl mx-auto text-sm leading-relaxed">{currentCert.description}</p>
-                <p className="text-xs text-white mt-2">Credential ID: {currentCert.credentialId}</p>
-              </div>
-            </div>
+              <ChevronLeft className="w-3.5 h-3.5" />
+            </button>
+            <button
+              onClick={nextCert}
+              className="p-1.5 bg-gray-900 hover:bg-gray-700 border border-gray-600 text-gray-300"
+              title="Next Certificate"
+            >
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
           </div>
         </div>
 
-        {/* View All Button */}
-        <div className="mt-8 text-center">
-          <button
-            onClick={() => setShowModal(true)}
-            className="group relative px-8 py-4 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-full font-semibold text-white hover:from-cyan-600 hover:to-purple-700 transition-all duration-300 transform hover:scale-105"
-          >
-            <span className="relative z-10 flex items-center gap-2">
-              <Eye className="w-5 h-5" />
-              View All Certifications
-            </span>
-            <div className="absolute inset-0 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full opacity-0 group-hover:opacity-20 blur-xl transition-opacity duration-300"></div>
-          </button>
+        {/* Category Filter Tabs */}
+        <div className="flex flex-wrap gap-1.5 pt-1 border-t border-gray-700/80">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => handleSelectFilter(cat)}
+              className={`px-2.5 py-0.5 text-[11px] font-semibold border transition-colors ${
+                filterCat === cat
+                  ? 'bg-cyan-500/20 border-cyan-400 text-cyan-300'
+                  : 'bg-gray-900 border-gray-700 text-gray-300 hover:border-gray-500'
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Split-Pane Certificate Explorer */}
+      <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-0">
+        {/* Left Pane: Certificate File List */}
+        <div className="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-gray-800 bg-gray-900/70 max-h-[300px] lg:max-h-[540px] overflow-y-auto p-2 space-y-1">
+          {filteredCerts.map((cert, idx) => {
+            const isSelected = activeCert?.id === cert.id;
+            return (
+              <button
+                key={cert.id}
+                onClick={() => setSelectedIndex(idx)}
+                className={`w-full px-3 py-2 text-left flex items-start gap-2.5 border transition-colors ${
+                  isSelected
+                    ? 'bg-[#000080]/60 border-cyan-400 text-white'
+                    : 'bg-transparent border-transparent hover:bg-gray-800 text-gray-300'
+                }`}
+              >
+                <FileCheck
+                  className={`w-4 h-4 shrink-0 mt-0.5 ${
+                    isSelected ? 'text-yellow-300' : 'text-cyan-400'
+                  }`}
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs font-semibold truncate">{cert.title}</p>
+                  <p className="text-[11px] text-gray-400 truncate">
+                    {cert.issuer} • {cert.category}
+                  </p>
+                </div>
+              </button>
+            );
+          })}
         </div>
 
-        {/* Modal */}
-        {showModal && (
-          <div className="fixed inset-0 bg-black bg-opacity-70 backdrop-blur-sm flex items-center justify-center z-[99999] p-4">
-            <div className="bg-gray-800/95 backdrop-blur-md rounded-2xl max-w-4xl w-full max-h-[80vh] overflow-hidden shadow-2xl border border-gray-700 relative z-[99999]">
-              <div className="sticky top-0 bg-gray-800/95 backdrop-blur-md p-6 border-b border-gray-700 flex justify-between items-center z-10">
-                <h3 className="text-2xl font-bold text-white">All Certifications</h3>
-                <button
-                  onClick={() => setShowModal(false)}
-                  className="p-2 hover:bg-gray-700 rounded-full transition-colors duration-300"
+        {/* Right Pane: Selected Certificate Viewer */}
+        {activeCert && (
+          <div className="lg:col-span-7 p-5 sm:p-7 flex flex-col justify-between gap-5 bg-gray-900">
+            <div className="bg-gray-800/90 border-2 border-t-white/30 border-l-white/30 border-r-gray-700 border-b-gray-700 p-6 space-y-4">
+              <div className="flex items-start justify-between gap-4">
+                <div
+                  className={`w-14 h-14 shrink-0 bg-gradient-to-br ${activeCert.color} border-2 border-t-white/60 border-l-white/60 border-r-black/50 border-b-black/50 flex items-center justify-center`}
                 >
-                  <X className="w-6 h-6 text-white" />
-                </button>
+                  <Award className="w-8 h-8 text-white" />
+                </div>
+                <span className="px-2.5 py-1 bg-gray-900 border border-gray-700 text-xs font-mono text-yellow-300">
+                  {activeCert.credentialId}
+                </span>
               </div>
-              
-              <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-4 overflow-y-auto max-h-[calc(80vh-120px)] relative z-10">
-                {certifications.map((cert) => (
-                  <a
-                    key={cert.id}
-                    href={cert.certificateUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`group block bg-gray-600 rounded-xl p-6 hover:bg-gray-500 transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-cyan-500 bg-gradient-to-r ${cert.color} relative overflow-hidden`}
-                    style={{ textDecoration: 'none', borderRadius: '0.75rem', transition: 'border-color 0.3s', boxShadow: '0 4px 32px 0 rgba(255,255,255,0.18), 0 1.5px 8px 0 rgba(255,255,255,0.12)' }}
-                  >
-                    <div className={`w-12 h-12 rounded-full bg-gradient-to-r ${cert.color} mb-3 inline-block relative group/inner flex items-center justify-center mx-auto`}>
-                      <Award className="w-5 h-5 text-white z-10" />
-                      <span className="pointer-events-none absolute inset-0 rounded-full border-2 border-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 animate-border-flicker"></span>
-                    </div>
-                    <h4 className="text-base font-bold text-white mb-2">{cert.title}</h4>
-                    <p className="text-white text-sm mb-1">{cert.issuer}</p>
-                    <p className="text-white text-xs mb-2">{cert.date}</p>
-                    <div className={`inline-block bg-gradient-to-r ${cert.color} px-3 py-1 rounded-full mb-2 shadow-md border border-white border-opacity-30`}>
-                      <span className="text-white font-bold text-xs">{cert.category}</span>
-                    </div>
-                    <p className="text-white text-xs leading-relaxed">{cert.description}</p>
-                    <p className="text-xs text-white mt-1">Credential ID: {cert.credentialId}</p>
-                  </a>
-                ))}
+
+              <div>
+                <span className="inline-block px-2.5 py-0.5 bg-cyan-500/15 border border-cyan-500/40 text-[11px] font-semibold text-cyan-300 mb-2">
+                  {activeCert.category}
+                </span>
+                <h3 className="text-xl sm:text-2xl font-bold text-white leading-snug">
+                  {activeCert.title}
+                </h3>
+                <p className="text-sm text-purple-300 font-medium mt-1">
+                  Issued by {activeCert.issuer} • {activeCert.date}
+                </p>
               </div>
-              
-              {/* Bottom Spacing */}
-              <div className="h-8 bg-gray-800/95 backdrop-blur-md"></div>
+
+              <p className="text-sm text-gray-300 leading-relaxed border-t border-gray-700 pt-4">
+                {activeCert.description}
+              </p>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+                <span className="text-xs font-mono text-gray-400">
+                  Certificate {selectedIndex + 1} of {filteredCerts.length}
+                </span>
+                <a
+                  href={activeCert.certificateUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-semibold flex items-center gap-2 transition-colors"
+                >
+                  <ExternalLink className="w-3.5 h-3.5" />
+                  Open Official Certificate
+                </a>
+              </div>
             </div>
           </div>
         )}

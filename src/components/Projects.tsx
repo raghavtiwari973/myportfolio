@@ -1,41 +1,9 @@
-import React, { useState, useEffect } from 'react';
-import { ExternalLink, Github, Sparkles, Zap, Eye, X, BookOpen, MoreHorizontal } from 'lucide-react';
+import React, { useState } from 'react';
+import { ExternalLink, Github, Sparkles, BookOpen, FolderOpen, Search, FileCode2 } from 'lucide-react';
 
 const Projects = () => {
-  const [isVisible, setIsVisible] = useState(false);
-  const [showModal, setShowModal] = useState(false);
   const [activeTab, setActiveTab] = useState<'major' | 'minor' | 'blogs'>('major');
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
-      },
-      { threshold: 0.2 }
-    );
-
-    const element = document.getElementById('projects-section');
-    if (element) {
-      observer.observe(element);
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
-  // Prevent body scroll when modal is open
-  useEffect(() => {
-    if (showModal) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-
-    return () => {
-      document.body.style.overflow = 'unset';
-    };
-  }, [showModal]);
+  const [searchQuery, setSearchQuery] = useState('');
 
   const projects = [
     {
@@ -406,370 +374,202 @@ const Projects = () => {
      
   ];
 
-  const Tabs = () => (
-    <div className="w-full">
-      <div className="flex justify-center gap-8 mt-6 mb-8">
-        <button
-          className={`relative px-6 py-2 text-lg font-bold transition-all duration-300 focus:outline-none border-2 rounded-full flex items-center gap-2 
-          ${activeTab === 'major' ? 'text-purple-400 scale-110 border-yellow-400 shadow-[0_0_12px_2px_rgba(255,215,0,0.4)] bg-gray-900' : 'text-gray-400 border-yellow-300 bg-gray-800'} animate-bounce`}
-          onClick={() => setActiveTab('major')}
-        >
-          <span className="relative z-10 flex items-center gap-1">
-            <Sparkles className="w-5 h-5 text-yellow-300" />
-            Major Projects
-          </span>
-        </button>
-        <button
-          className={`relative px-6 py-2 text-lg font-bold transition-all duration-300 focus:outline-none border-2 rounded-full flex items-center gap-2 
-          ${activeTab === 'minor' ? 'text-cyan-400 scale-110 border-cyan-400 shadow-[0_0_12px_2px_rgba(34,211,238,0.4)] bg-gray-900' : 'text-gray-400 border-cyan-300 bg-gray-800'} animate-bounce`}
-          onClick={() => setActiveTab('minor')}
-        >
-          <span className="relative z-10 flex items-center gap-1">
-            <Zap className="w-5 h-5 text-cyan-300" />
-            Minor Projects
-          </span>
-        </button>
-        <button
-          className={`relative px-6 py-2 text-lg font-bold transition-all duration-300 focus:outline-none border-2 rounded-full flex items-center gap-2 
-          ${activeTab === 'blogs' ? 'text-white scale-110 border-white shadow-[0_0_12px_2px_rgba(255,255,255,0.4)] bg-gray-900' : 'text-gray-400 border-white/40 bg-gray-800'} animate-bounce`}
-          onClick={() => setActiveTab('blogs')}
-        >
-          <span className="relative z-10 flex items-center gap-1">
-            <span className="w-5 h-5 text-pink-300 font-bold">📝</span>
-            Blogs
-          </span>
-        </button>
-      </div>
-      <div className="p-6 overflow-y-auto max-h-[calc(90vh-180px)] relative z-10">
-        {activeTab === 'major' ? (
-          <div className="mb-12 max-w-3xl mx-auto w-full">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {sortedProjects.filter(p => p.type === 'major').map((project) => (
-                <div key={project.id} className="flex flex-col h-full group relative bg-gray-900/80 backdrop-blur-md rounded-xl overflow-hidden hover:bg-gray-900/90 transition-all duration-500 transform hover:scale-105 border border-yellow-300 shadow-[0_0_16px_4px_rgba(255,215,0,0.3)] before:content-[''] before:absolute before:inset-0 before:rounded-xl before:pointer-events-none before:shadow-[0_0_32px_12px_rgba(255,215,0,0.18)] before:animate-pulse after:content-[''] after:absolute after:inset-0 after:rounded-xl after:pointer-events-none after:shadow-[inset_0_2px_24px_0_rgba(255,255,255,0.08)] p-4">
-                  <div className="relative z-10">
-                    <div className="flex items-center justify-between mb-3">
-                      <div className={`p-2 rounded-full bg-gradient-to-r ${project.gradient} group-hover:scale-110 transition-transform duration-300`}>
-                        <Sparkles className="w-5 h-5 text-white" />
-                      </div>
-                      <div className="flex gap-2">
-                        <a
-                          href={project.liveUrl}
-                          className="p-1 bg-gray-700 rounded-full hover:bg-gray-600 transition-colors duration-300 group-hover:scale-110"
-                        >
-                          <ExternalLink className="w-3 h-3 text-cyan-400" />
-                        </a>
-                        <a
-                          href={project.githubUrl}
-                          className="p-1 bg-gray-700 rounded-full hover:bg-gray-600 transition-colors duration-300 group-hover:scale-110"
-                        >
-                          <Github className="w-3 h-3 text-cyan-400" />
-                        </a>
-                      </div>
-                    </div>
-                    <h4 className="text-lg font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors duration-300">
-                      {project.title}
-                    </h4>
-                    <p className="text-gray-400 mb-3 text-sm leading-relaxed">
-                      {project.description}
-                    </p>
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      {project.technologies.map((tech, i) => (
-                        <span
-                          key={i}
-                          className="px-2 py-1 bg-gray-700 text-gray-300 rounded-full text-xs font-medium hover:bg-gray-600 transition-colors duration-300"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                    <div className="flex gap-2">
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex-1"
-                      >
-                        <button className="w-full bg-gradient-to-r from-cyan-500 to-purple-600 text-white px-3 py-2 rounded-full font-medium hover:from-cyan-600 hover:to-purple-700 transition-all duration-300 transform hover:scale-105 flex items-center justify-center gap-1 text-sm">
-                          <ExternalLink className="w-3 h-3" />
-                          {project.liveUrl === '#' || project.liveUrl.includes('linkedin.com/posts/theraghavtiwari973') ? 'Linkedin Post' : 'Live'}
-                        </button>
-                      </a>
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex-1"
-                      >
-                        <button className="w-full border-2 border-cyan-500 text-cyan-500 px-3 py-2 rounded-full font-medium hover:bg-cyan-500 hover:text-white transition-all duration-300 transform hover:scale-105 flex items-center justify-center gap-1 text-sm">
-                          <Github className="w-3 h-3" />
-                          Code
-                        </button>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        ) : activeTab === 'minor' ? (
-          <div className="max-w-3xl mx-auto w-full">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {sortedProjects.filter(p => p.type === 'minor').map((project) => (
-                <div key={project.id} className="flex flex-col h-full group relative bg-gray-900/80 backdrop-blur-md rounded-xl overflow-hidden hover:bg-gray-900/90 transition-all duration-500 transform hover:scale-105 border-2 border-cyan-400 shadow-[0_0_12px_2px_rgba(34,211,238,0.2)] p-4 animate-slide-in-up">
-                  <div className="relative z-10">
-                    <div className="flex items-center justify-between mb-2">
-                      <div className={`p-2 rounded-full bg-gradient-to-r ${project.gradient} group-hover:scale-110 transition-transform duration-300`}>
-                        <Sparkles className="w-4 h-4 text-white" />
-                      </div>
-                      <div className="flex gap-1">
-                        <a
-                          href={project.liveUrl}
-                          className="p-1 bg-gray-700 rounded-full hover:bg-gray-600 transition-colors duration-300 group-hover:scale-110"
-                        >
-                          <ExternalLink className="w-3 h-3 text-cyan-400" />
-                        </a>
-                        <a
-                          href={project.githubUrl}
-                          className="p-1 bg-gray-700 rounded-full hover:bg-gray-600 transition-colors duration-300 group-hover:scale-110"
-                        >
-                          <Github className="w-3 h-3 text-cyan-400" />
-                        </a>
-                      </div>
-                    </div>
-                    <h4 className="text-base font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors duration-300">
-                      {project.title}
-                    </h4>
-                    <p className="text-gray-400 mb-2 text-xs leading-relaxed">
-                      {project.description}
-                    </p>
-                    <div className="flex flex-wrap gap-1 mb-3">
-                      {project.technologies.map((tech, i) => (
-                        <span
-                          key={i}
-                          className="px-2 py-1 bg-gray-700 text-gray-300 rounded-full text-xs font-medium hover:bg-gray-600 transition-colors duration-300"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                    <div className="flex gap-2">
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex-1"
-                      >
-                        <button className="w-full bg-gradient-to-r from-cyan-500 to-purple-600 text-white px-2 py-1 rounded-full font-medium hover:from-cyan-600 hover:to-purple-700 transition-all duration-300 transform hover:scale-105 flex items-center justify-center gap-1 text-xs">
-                          <ExternalLink className="w-3 h-3" />
-                          {project.liveUrl === '#' || project.liveUrl.includes('linkedin.com/posts/theraghavtiwari973') ? 'Linkedin Post' : 'Live'}
-                        </button>
-                      </a>
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex-1"
-                      >
-                        <button className="w-full border-2 border-cyan-500 text-cyan-500 px-2 py-1 rounded-full font-medium hover:bg-cyan-500 hover:text-white transition-all duration-300 transform hover:scale-105 flex items-center justify-center gap-1 text-xs">
-                          <Github className="w-3 h-3" />
-                          Code
-                        </button>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        ) : (
-          <div className="flex flex-col items-center justify-center min-h-[300px] text-center">
-            <div className="flex flex-col gap-6 w-full max-w-3xl mx-auto mb-10">
-              {blogs.map(blog => (
-                <div
-                  key={blog.id}
-                  className="flex h-full group relative bg-gray-900/80 backdrop-blur-md rounded-xl overflow-hidden hover:bg-gray-900/90 transition-all duration-500 transform hover:scale-105 border border-white shadow-[0_0_16px_4px_rgba(255,255,255,0.3)] before:content-[''] before:absolute before:inset-0 before:rounded-xl before:pointer-events-none before:shadow-[0_0_32px_12px_rgba(255,255,255,0.18)] before:animate-pulse after:content-[''] after:absolute after:inset-0 after:rounded-xl after:pointer-events-none after:shadow-[inset_0_2px_24px_0_rgba(255,255,255,0.08)] p-4 cursor-pointer text-left"
-                  onClick={() => window.open(blog.url, '_blank', 'noopener,noreferrer')}
-                  tabIndex={0}
-                  role="button"
-                  onKeyPress={e => { if (e.key === 'Enter') window.open(blog.url, '_blank', 'noopener,noreferrer'); }}
-                >
-                  <div className="flex-1 flex flex-col justify-center">
-                    <div className="flex items-center gap-4 mb-2">
-                      <span className="p-2 rounded-full bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 group-hover:scale-110 transition-transform duration-300">
-                        <BookOpen className="w-5 h-5 text-white" />
-                      </span>
-                      <h4 className="text-lg font-bold text-white group-hover:text-yellow-300 transition-colors duration-300">
-                        {blog.title}
-                      </h4>
-                    </div>
-                    <p className="text-gray-300 text-sm mb-2">{blog.description}</p>
-                  </div>
-                  <div className="flex items-center ml-6">
-                    <button
-                      className="px-4 py-2 border border-white rounded-full text-white text-xs font-semibold hover:bg-white hover:text-gray-900 transition-colors duration-200"
-                      onClick={e => { e.stopPropagation(); window.open(blog.url, '_blank', 'noopener,noreferrer'); }}
-                    >
-                      Read Blog →
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
-      {/* Bottom Spacing */}
-      <div className="h-8 bg-gray-800/95 backdrop-blur-md"></div>
-    </div>
+  const majorProjects = sortedProjects.filter((p) => p.type === 'major');
+  const minorProjects = sortedProjects.filter((p) => p.type === 'minor');
+
+  const query = searchQuery.trim().toLowerCase();
+  const visibleProjects = (activeTab === 'major' ? majorProjects : minorProjects).filter(
+    (p) =>
+      !query ||
+      p.title.toLowerCase().includes(query) ||
+      p.description.toLowerCase().includes(query) ||
+      p.technologies.some((t) => t.toLowerCase().includes(query))
+  );
+  const visibleBlogs = blogs.filter(
+    (b) =>
+      !query ||
+      b.title.toLowerCase().includes(query) ||
+      b.description.toLowerCase().includes(query)
   );
 
+  const folderPath =
+    activeTab === 'major'
+      ? '~/Portfolio/Projects/Major'
+      : activeTab === 'minor'
+      ? '~/Portfolio/Projects/Minor'
+      : '~/Portfolio/Projects/Blogs';
+
   return (
-    <section id="projects-section" className="py-20 px-4 relative overflow-hidden">
-      <div className="absolute inset-0">
-        <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 opacity-80"></div>
-        <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-pulse"></div>
-        <div className="absolute bottom-1/4 left-1/4 w-96 h-96 bg-cyan-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-pulse animation-delay-2000"></div>
+    <section id="projects-section" className="bg-gray-900 text-white min-h-full flex flex-col">
+      {/* Windows Explorer Address & Search Bar */}
+      <div className="bg-gray-800 border-b border-gray-700 p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="flex items-center gap-2 min-w-0 flex-1">
+          <FolderOpen className="w-4 h-4 text-yellow-300 shrink-0" />
+          <span className="text-gray-400 shrink-0">Address:</span>
+          <span className="bg-gray-900 px-2.5 py-1 border border-gray-700 text-cyan-300 font-mono truncate">
+            {folderPath}
+          </span>
+        </div>
+
+        <div className="flex items-center gap-1.5 bg-gray-900 border border-gray-700 px-2.5 py-1 w-full sm:w-56">
+          <Search className="w-3.5 h-3.5 text-gray-400 shrink-0" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search projects..."
+            className="bg-transparent text-white text-xs outline-none w-full placeholder:text-gray-500"
+          />
+        </div>
       </div>
 
-      <div className="max-w-7xl mx-auto relative z-10">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent mb-6">
-            📁 Featured Projects
-          </h2>
-          <p className="text-xl text-gray-400 max-w-3xl mx-auto">
-            Discover my latest work and creative solutions to complex problems
+      {/* Split-Pane Windows Explorer */}
+      <div className="flex-1 grid grid-cols-1 md:grid-cols-12 min-h-0">
+        {/* Left Folder Tree */}
+        <aside className="md:col-span-3 border-b md:border-b-0 md:border-r border-gray-800 bg-gray-900/80 p-3 flex md:flex-col gap-1.5 overflow-x-auto">
+          <p className="text-[11px] font-mono text-gray-400 uppercase px-2 mb-1 hidden md:block">
+            Folders
           </p>
-        </div>
-
-        {/* Two-column layout: Major (3/5) and Minor (2/5) */}
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-8 items-start">
-          {/* Major Projects - 3/5 width */}
-          <div className="flex flex-col gap-8 md:col-span-3">
-            {sortedProjects.filter(p => p.type === 'major').slice(0, 2).map((project, index) => (
-              <div
-                key={project.id}
-                className={`group relative bg-gray-800/80 backdrop-blur-md rounded-2xl p-8 md:p-10 hover:bg-gray-800/90 transition-all duration-500 transform hover:scale-105 border-2 border-yellow-300 shadow-[0_0_16px_4px_rgba(255,215,0,0.3)] max-w-full w-full self-start md:self-end animate-slide-in-up`}
-                style={{ animationDelay: `${index * 200}ms` }}
-              >
-                <div className="absolute inset-0 bg-gradient-to-r from-cyan-400 to-purple-500 opacity-0 group-hover:opacity-10 transition-opacity duration-300 rounded-2xl"></div>
-                <div className="relative z-10 flex flex-col gap-4">
-                  <div className="flex items-center gap-4 mb-2">
-                    <div className="p-4 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-full group-hover:scale-110 transition-transform duration-300">
-                      <Sparkles className="w-8 h-8 text-white" />
-                    </div>
-                    <h3 className="text-2xl font-bold text-white group-hover:text-cyan-400 transition-colors duration-300">
-                      {project.title}
-                    </h3>
-                  </div>
-                  <p className="text-gray-400 mb-2 text-base leading-relaxed">
-                    {project.description}
-                  </p>
-                  <div className="flex flex-wrap gap-3 mb-2">
-                    {project.technologies.map((tech, i) => (
-                      <span key={i} className="px-4 py-2 bg-gray-700 text-gray-300 rounded-full text-sm font-medium hover:bg-gray-600 transition-colors duration-300">
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                  <div className="flex gap-2 mt-auto">
-                    <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="flex-1 lg:w-auto lg:flex-none">
-                      <button className="w-full lg:w-32 bg-gradient-to-r from-cyan-500 to-purple-600 text-white px-3 py-2 rounded-full font-medium hover:from-cyan-600 hover:to-purple-700 transition-all duration-300 transform hover:scale-105 flex items-center justify-center gap-1 text-sm">
-                        <ExternalLink className="w-3 h-3" />
-                        {project.liveUrl === '#' || project.liveUrl.includes('linkedin.com/posts/theraghavtiwari973') ? 'Linkedin Post' : 'Live'}
-                      </button>
-                    </a>
-                    <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="flex-1 lg:w-auto lg:flex-none">
-                      <button className="w-full lg:w-32 border-2 border-cyan-500 text-cyan-500 px-3 py-2 rounded-full font-medium hover:bg-cyan-500 hover:text-white transition-all duration-300 transform hover:scale-105 flex items-center justify-center gap-1 text-sm">
-                        <Github className="w-3 h-3" />
-                        Code
-                      </button>
-                    </a>
-                  </div>
-                </div>
-                <div className="absolute -inset-1 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-2xl opacity-0 group-hover:opacity-20 transition-opacity duration-300 blur-xl"></div>
-              </div>
-            ))}
-          </div>
-
-          {/* Minor Projects - 2/5 width */}
-          <div className="flex flex-col gap-6 h-full justify-between items-end md:col-span-2">
-            {sortedProjects.filter(p => p.type === 'minor').slice(0, 2).map((project, index) => (
-              <div
-                key={project.id}
-                className={`group relative bg-gray-800/80 backdrop-blur-md rounded-2xl p-8 md:p-10 transition-all duration-500 shadow-[0_0_32px_8px_rgba(0,255,255,0.15)] w-full animate-slide-in-up animate-float`}
-                style={{ animationDelay: `${index * 200}ms` }}
-              >
-                <div className="relative z-10 flex flex-col gap-4">
-                  <div className="flex items-center gap-4 mb-2">
-                    <div className={`p-4 bg-gradient-to-r ${project.gradient}`}>
-                      <Sparkles className="w-8 h-8 text-white" />
-                    </div>
-                    <h3 className="text-lg font-bold text-white transition-colors duration-300">
-                      {project.title}
-                    </h3>
-                  </div>
-                  <p className="text-gray-300 mb-2 text-sm leading-relaxed">
-                    {project.description}
-                  </p>
-                  <div className="flex flex-wrap gap-2 mb-2">
-                    {project.technologies.map((tech, i) => (
-                      <span key={i} className="px-4 py-2 bg-gray-700 text-cyan-200 rounded-full text-xs font-medium hover:bg-gray-600 transition-colors duration-300">
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                  <div className="flex gap-2 mt-auto">
-                    <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="flex-1">
-                      <button className="w-full bg-gradient-to-r from-cyan-500 to-purple-600 text-white px-2 py-1 rounded-full font-medium hover:from-cyan-600 hover:to-purple-700 transition-all duration-300 transform hover:scale-105 flex items-center justify-center gap-1 text-xs">
-                        <ExternalLink className="w-3 h-3" />
-                        {project.liveUrl === '#' || project.liveUrl.includes('linkedin.com/posts/theraghavtiwari973') ? 'Linkedin Post' : 'Live'}
-                      </button>
-                    </a>
-                    <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="flex-1">
-                      <button className="w-full border-2 border-cyan-500 text-cyan-500 px-2 py-1 rounded-full font-medium hover:bg-cyan-500 hover:text-white transition-all duration-300 transform hover:scale-105 flex items-center justify-center gap-1 text-xs">
-                        <Github className="w-3 h-3" />
-                        Code
-                      </button>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* View More Button */}
-        <div className="mt-16 text-center">
           <button
-            onClick={() => setShowModal(true)}
-            className="group relative px-8 py-4 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-full font-semibold text-white hover:from-cyan-600 hover:to-purple-700 transition-all duration-300 transform hover:scale-105"
+            onClick={() => setActiveTab('major')}
+            className={`px-3 py-2 text-left text-xs font-semibold flex items-center justify-between gap-2 border shrink-0 ${
+              activeTab === 'major'
+                ? 'bg-[#000080]/60 border-cyan-400 text-white'
+                : 'bg-gray-800/50 border-gray-800 text-gray-300 hover:bg-gray-800'
+            }`}
           >
-            <span className="relative z-10 flex items-center gap-2">
-              <Eye className="w-5 h-5" />
-              View All Projects
+            <span className="flex items-center gap-2">
+              <Sparkles className="w-3.5 h-3.5 text-yellow-300" />
+              Major Projects
             </span>
-            <div className="absolute inset-0 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full opacity-0 group-hover:opacity-20 blur-xl transition-opacity duration-300"></div>
+            <span className="text-[10px] font-mono text-cyan-300">{majorProjects.length}</span>
           </button>
-        </div>
 
-        {/* Modal for all projects (unchanged) */}
-        {showModal && (
-          <div className="fixed inset-0 bg-black bg-opacity-70 backdrop-blur-sm flex items-center justify-center z-[99999] p-4">
-            <div className="bg-gray-800/95 backdrop-blur-md rounded-2xl max-w-7xl w-full max-h-[90vh] overflow-hidden shadow-2xl border border-gray-700 relative z-[99999]">
-              <div className="sticky top-0 bg-gray-800/95 backdrop-blur-md p-6 border-b border-gray-700 flex justify-between items-center z-10">
-                <h3 className="text-2xl font-bold text-white">All Projects</h3>
-                <button
-                  onClick={() => setShowModal(false)}
-                  className="p-2 hover:bg-gray-700 rounded-full transition-colors duration-300"
+          <button
+            onClick={() => setActiveTab('minor')}
+            className={`px-3 py-2 text-left text-xs font-semibold flex items-center justify-between gap-2 border shrink-0 ${
+              activeTab === 'minor'
+                ? 'bg-[#000080]/60 border-cyan-400 text-white'
+                : 'bg-gray-800/50 border-gray-800 text-gray-300 hover:bg-gray-800'
+            }`}
+          >
+            <span className="flex items-center gap-2">
+              <FileCode2 className="w-3.5 h-3.5 text-cyan-400" />
+              Minor Projects
+            </span>
+            <span className="text-[10px] font-mono text-cyan-300">{minorProjects.length}</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab('blogs')}
+            className={`px-3 py-2 text-left text-xs font-semibold flex items-center justify-between gap-2 border shrink-0 ${
+              activeTab === 'blogs'
+                ? 'bg-[#000080]/60 border-cyan-400 text-white'
+                : 'bg-gray-800/50 border-gray-800 text-gray-300 hover:bg-gray-800'
+            }`}
+          >
+            <span className="flex items-center gap-2">
+              <BookOpen className="w-3.5 h-3.5 text-purple-300" />
+              Tech Blogs
+            </span>
+            <span className="text-[10px] font-mono text-cyan-300">{blogs.length}</span>
+          </button>
+        </aside>
+
+        {/* Right File Grid */}
+        <div className="md:col-span-9 p-4 sm:p-5 overflow-y-auto">
+          {activeTab === 'blogs' ? (
+            <div className="space-y-3">
+              {visibleBlogs.map((blog) => (
+                <div
+                  key={blog.id}
+                  className="bg-gray-800/80 border border-gray-700 hover:border-cyan-400 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors"
                 >
-                  <X className="w-6 h-6 text-white" />
-                </button>
-              </div>
-              {/* Tabs for Major and Minor Projects */}
-              <Tabs />
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2">
+                      <BookOpen className="w-4 h-4 text-yellow-300 shrink-0" />
+                      <h3 className="font-bold text-sm sm:text-base text-white">{blog.title}</h3>
+                    </div>
+                    <p className="text-xs sm:text-sm text-gray-300">{blog.description}</p>
+                  </div>
+                  <a
+                    href={blog.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-2 bg-gradient-to-r from-cyan-500 to-purple-600 text-white text-xs font-bold shrink-0 text-center"
+                  >
+                    Read Blog →
+                  </a>
+                </div>
+              ))}
             </div>
-          </div>
-        )}
+          ) : (
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              {visibleProjects.map((project) => (
+                <div
+                  key={project.id}
+                  className="bg-gray-800/80 border border-gray-700 hover:border-cyan-400 p-4 flex flex-col justify-between gap-3 transition-colors"
+                >
+                  <div className="space-y-2">
+                    <div className="flex items-start gap-3">
+                      <div
+                        className={`w-10 h-10 shrink-0 bg-gradient-to-br ${project.gradient} border border-white/40 flex items-center justify-center`}
+                      >
+                        <Sparkles className="w-5 h-5 text-white" />
+                      </div>
+                      <div className="min-w-0">
+                        <h3 className="font-bold text-sm sm:text-base text-white leading-snug">
+                          {project.title}
+                        </h3>
+                        <span className="text-[11px] font-mono text-cyan-300 uppercase">
+                          {project.type}.exe
+                        </span>
+                      </div>
+                    </div>
+
+                    <p className="text-xs text-gray-300 leading-relaxed line-clamp-4">
+                      {project.description}
+                    </p>
+
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.technologies.map((tech, i) => (
+                        <span
+                          key={i}
+                          className="px-2 py-0.5 bg-gray-900 border border-gray-700 text-[11px] text-gray-300"
+                        >
+                          {tech.trim()}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex gap-2 pt-2 border-t border-gray-700/70">
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 py-1.5 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                      {project.liveUrl === '#' || project.liveUrl.includes('linkedin.com/posts/theraghavtiwari973')
+                        ? 'LinkedIn Post'
+                        : 'Live Demo'}
+                    </a>
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 py-1.5 bg-gray-900 hover:bg-gray-700 border border-cyan-500/60 text-cyan-300 text-xs font-bold flex items-center justify-center gap-1.5"
+                    >
+                      <Github className="w-3.5 h-3.5" />
+                      Source Code
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );

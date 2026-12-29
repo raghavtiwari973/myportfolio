@@ -1,196 +1,195 @@
-import React, { useState, useEffect } from 'react';
-import { Mail, Phone, MapPin, Send, CheckCircle, Zap } from 'lucide-react';
+import React, { useState } from 'react';
+import { Mail, Phone, MapPin, Send, CheckCircle, Copy } from 'lucide-react';
 
 const Contact = () => {
-  const [isVisible, setIsVisible] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    message: ''
+    subject: 'Freelance / Project Inquiry',
+    message: '',
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
-      },
-      { threshold: 0.3 }
-    );
-
-    const element = document.getElementById('contact-section');
-    if (element) {
-      observer.observe(element);
-    }
-
-    return () => observer.disconnect();
-  }, []);
+  const [sent, setSent] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     });
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    
+    await new Promise((resolve) => setTimeout(resolve, 1000));
     setIsSubmitting(false);
-    setFormData({ name: '', email: '', message: '' });
-    
-    // You can add actual form submission logic here
-    console.log('Form submitted:', formData);
+    setSent(true);
+    setFormData({
+      name: '',
+      email: '',
+      subject: 'Freelance / Project Inquiry',
+      message: '',
+    });
+  };
+
+  const copyEmail = () => {
+    navigator.clipboard?.writeText('raghavtiwari972003@email.com');
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   };
 
   return (
-    <section id="contact-section" className="py-20 px-4 relative overflow-hidden">
-      <div className="absolute inset-0">
-        <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900"></div>
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-pink-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-pulse"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-cyan-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-pulse animation-delay-2000"></div>
-        <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-pulse animation-delay-4000"></div>
-      </div>
-
-      <div className="max-w-4xl mx-auto relative z-10">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent mb-6">
-            💌 Get In Touch
-          </h2>
-          <p className="text-xl text-gray-400 max-w-3xl mx-auto">
-            Ready to bring your ideas to life? Let's create something amazing together!
-          </p>
-        </div>
-
-        {/* Availability Banner */}
-        <div className={`mb-12 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`}>
-          <div className="bg-gradient-to-r from-green-500 to-emerald-600 p-1 rounded-2xl animate-pulse">
-            <div className="bg-gray-900 rounded-xl p-6 text-center">
-              <div className="flex items-center justify-center gap-3 mb-2">
-                <div className="w-3 h-3 bg-green-400 rounded-full animate-ping"></div>
-                <CheckCircle className="w-6 h-6 text-green-400" />
-                <span className="text-xl font-bold text-white">✅ Actively Looking for Work</span>
-              </div>
-              <p className="text-gray-300">Available for full-time positions</p>
-            </div>
+    <section id="contact-section" className="p-4 sm:p-6 bg-gray-900 text-white min-h-full">
+      <div className="max-w-5xl mx-auto space-y-4">
+        {/* Outlook Express Toolbar */}
+        <div className="bg-gray-800 border border-gray-700 px-3 py-2 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2 text-xs">
+            <Mail className="w-4 h-4 text-pink-400" />
+            <span className="font-bold text-white">New Message — Mail</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 text-xs font-semibold">
+              <CheckCircle className="w-3.5 h-3.5" />
+              Actively Looking for Work
+            </span>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          {/* Contact Info */}
-          <div className={`${isVisible ? 'animate-slide-in-left' : 'opacity-0'}`}>
-            <h3 className="text-2xl font-bold text-white mb-8">Let's Connect</h3>
-            
-            <div className="space-y-6">
-              <div className="group flex items-center gap-4 p-4 bg-gray-800 rounded-xl hover:bg-gray-700 transition-all duration-300 transform hover:scale-105">
-                <div className="p-3 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-full group-hover:scale-110 transition-transform duration-300">
-                  <Mail className="w-6 h-6 text-white" />
-                </div>
-                <div>
-                  <p className="text-gray-400 text-sm">Email</p>
-                  <p className="text-white font-medium">raghavtiwari972003@email.com</p>
-                </div>
-              </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          {/* Left: Address Book / Contact Info */}
+          <div className="lg:col-span-5 bg-gray-800/90 border border-gray-700 p-4 space-y-3">
+            <h3 className="text-xs font-mono uppercase text-cyan-400 border-b border-gray-700 pb-2">
+              Address Book — Raghav Tiwari
+            </h3>
 
-              <div className="group flex items-center gap-4 p-4 bg-gray-800 rounded-xl hover:bg-gray-700 transition-all duration-300 transform hover:scale-105">
-                <div className="p-3 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-full group-hover:scale-110 transition-transform duration-300">
-                  <Phone className="w-6 h-6 text-white" />
-                </div>
-                <div>
-                  <p className="text-gray-400 text-sm">Phone</p>
-                  <p className="text-white font-medium">+91 9993800465</p>
+            <div className="bg-gray-900 border border-gray-700 p-3 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-3 min-w-0">
+                <Mail className="w-4 h-4 text-cyan-400 shrink-0" />
+                <div className="min-w-0">
+                  <p className="text-[11px] text-gray-400">Email</p>
+                  <p className="text-xs font-medium text-white truncate">raghavtiwari972003@email.com</p>
                 </div>
               </div>
-
-              <div className="group flex items-center gap-4 p-4 bg-gray-800 rounded-xl hover:bg-gray-700 transition-all duration-300 transform hover:scale-105">
-                <div className="p-3 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-full group-hover:scale-110 transition-transform duration-300">
-                  <MapPin className="w-6 h-6 text-white" />
-                </div>
-                <div>
-                  <p className="text-gray-400 text-sm">Location</p>
-                  <p className="text-white font-medium">Remote / Indore, India</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-8 p-6 bg-gradient-to-r from-gray-800 to-gray-700 rounded-xl">
-              <h4 className="text-lg font-semibold text-white mb-3">Response Time</h4>
-              <p className="text-gray-300 mb-2">📧 Email: Within 24 hours</p>
-              <p className="text-gray-300">💬 Messages: Same day response</p>
-            </div>
-          </div>
-
-          {/* Contact Form */}
-          <div className={`${isVisible ? 'animate-slide-in-right' : 'opacity-0'}`}>
-            <form action="https://formspree.io/f/mqabvadg" method="POST" className="space-y-6">
-              <div className="group">
-                <label className="block text-gray-400 text-sm font-medium mb-2">Name</label>
-                <input
-                  type="text"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl text-white focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500 focus:ring-opacity-50 transition-all duration-300"
-                  placeholder="Your Name"
-                />
-              </div>
-
-              <div className="group">
-                <label className="block text-gray-400 text-sm font-medium mb-2">Email</label>
-                <input
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl text-white focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500 focus:ring-opacity-50 transition-all duration-300"
-                  placeholder="your.email@example.com"
-                />
-              </div>
-
-              <div className="group">
-                <label className="block text-gray-400 text-sm font-medium mb-2">Message</label>
-                <textarea
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
-                  rows={5}
-                  className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl text-white focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500 focus:ring-opacity-50 transition-all duration-300 resize-none"
-                  placeholder="Tell me about your project..."
-                />
-              </div>
-
               <button
-                type="submit"
-                className="group relative w-full py-4 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-xl font-semibold text-white hover:from-cyan-600 hover:to-purple-700 transition-all duration-300 transform hover:scale-105"
+                type="button"
+                onClick={copyEmail}
+                className="px-2 py-1 bg-gray-800 hover:bg-gray-700 border border-gray-600 text-[11px] text-cyan-300 flex items-center gap-1 shrink-0"
               >
-                <span className="relative z-10 flex items-center justify-center gap-2">
-                  <Send className="w-5 h-5" />
-                  Send Message
-                </span>
-                <div className="absolute inset-0 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-xl opacity-0 group-hover:opacity-20 blur-xl transition-opacity duration-300"></div>
+                <Copy className="w-3 h-3" />
+                {copied ? 'Copied' : 'Copy'}
               </button>
-            </form>
-          </div>
-        </div>
+            </div>
 
-        <div className="mt-16 text-center">
-          <div className="inline-block bg-gradient-to-r from-cyan-500 to-purple-600 p-1 rounded-full animate-pulse">
-            <div className="bg-gray-900 px-6 py-3 rounded-full">
-              <span className="text-white font-semibold flex items-center gap-2">
-                <Zap className="w-4 h-4" />
-                Let's Build Something Amazing Together
+            <div className="bg-gray-900 border border-gray-700 p-3 flex items-center gap-3">
+              <Phone className="w-4 h-4 text-cyan-400 shrink-0" />
+              <div>
+                <p className="text-[11px] text-gray-400">Phone</p>
+                <p className="text-xs font-medium text-white">+91 9993800465</p>
+              </div>
+            </div>
+
+            <div className="bg-gray-900 border border-gray-700 p-3 flex items-center gap-3">
+              <MapPin className="w-4 h-4 text-cyan-400 shrink-0" />
+              <div>
+                <p className="text-[11px] text-gray-400">Location</p>
+                <p className="text-xs font-medium text-white">Remote / Indore, India</p>
+              </div>
+            </div>
+
+            <div className="bg-gray-900/70 border border-gray-700 p-3 text-xs text-gray-300 space-y-1">
+              <p className="font-semibold text-white">Response Time</p>
+              <p>Email: Within 24 hours</p>
+              <p>Messages: Same day response</p>
+            </div>
+          </div>
+
+          {/* Right: Outlook Compose Form */}
+          <form
+            onSubmit={handleSubmit}
+            className="lg:col-span-7 bg-gray-800/90 border border-gray-700 p-4 flex flex-col gap-3"
+          >
+            <div className="flex items-center gap-2 text-xs border-b border-gray-700 pb-2">
+              <span className="w-16 text-gray-400 font-semibold">To:</span>
+              <span className="px-2 py-0.5 bg-gray-900 border border-gray-700 text-cyan-300 font-mono">
+                raghavtiwari972003@email.com
               </span>
             </div>
-          </div>
+
+            <div className="flex items-center gap-2 text-xs">
+              <label htmlFor="contact-name" className="w-16 text-gray-400 font-semibold">
+                From:
+              </label>
+              <input
+                id="contact-name"
+                type="text"
+                name="name"
+                required
+                value={formData.name}
+                onChange={handleChange}
+                placeholder="Your Name"
+                className="flex-1 bg-gray-900 border border-gray-700 px-3 py-1.5 text-white text-xs focus:border-cyan-400 outline-none"
+              />
+            </div>
+
+            <div className="flex items-center gap-2 text-xs">
+              <label htmlFor="contact-email" className="w-16 text-gray-400 font-semibold">
+                Email:
+              </label>
+              <input
+                id="contact-email"
+                type="email"
+                name="email"
+                required
+                value={formData.email}
+                onChange={handleChange}
+                placeholder="you@example.com"
+                className="flex-1 bg-gray-900 border border-gray-700 px-3 py-1.5 text-white text-xs focus:border-cyan-400 outline-none"
+              />
+            </div>
+
+            <div className="flex items-center gap-2 text-xs">
+              <label htmlFor="contact-subject" className="w-16 text-gray-400 font-semibold">
+                Subject:
+              </label>
+              <input
+                id="contact-subject"
+                type="text"
+                name="subject"
+                value={formData.subject}
+                onChange={handleChange}
+                className="flex-1 bg-gray-900 border border-gray-700 px-3 py-1.5 text-white text-xs focus:border-cyan-400 outline-none"
+              />
+            </div>
+
+            <textarea
+              name="message"
+              required
+              rows={5}
+              value={formData.message}
+              onChange={handleChange}
+              placeholder="Write your message here..."
+              className="w-full bg-gray-900 border border-gray-700 p-3 text-white text-xs sm:text-sm focus:border-cyan-400 outline-none resize-none"
+            />
+
+            <div className="flex items-center justify-between gap-3 pt-1">
+              {sent ? (
+                <span className="text-xs text-emerald-400 font-semibold">
+                  Message queued in Outbox!
+                </span>
+              ) : (
+                <span className="text-[11px] text-gray-400">Ready to send</span>
+              )}
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="px-5 py-2 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-semibold flex items-center gap-2 disabled:opacity-60 transition-colors"
+              >
+                <Send className="w-3.5 h-3.5" />
+                {isSubmitting ? 'Sending...' : 'Send Message'}
+              </button>
+            </div>
+          </form>
         </div>
       </div>
     </section>
